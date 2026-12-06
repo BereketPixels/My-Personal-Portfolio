@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Pixel by Bereket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --viola-cream: #FFE3B3;
+      --viola-lime: #C2DD6C;
+      --viola-green: #79CE67;
+      --viola-emerald: #30B155;
+      --viola-violet: #7e22ce;
+      --viola-orchid: #c056c9;
+      --viola-gold: #ffcb6b;
+
+      --bg: #110e18;
+      --bg-elevated: #191524;
+      --surface: #1e192c;
+      --surface-hover: #262038;
+      --border: rgba(255, 227, 179, 0.14);
+      --text: var(--viola-cream);
+      --text-soft: #e6d8c3;
+      --muted: #b3a7be;
+      --accent-ink: #161021;
+      --error: #ff7b7b;
+      --gradient-viola: linear-gradient(90deg, var(--viola-violet), var(--viola-orchid), var(--viola-gold), var(--viola-cream));
+      --gradient-cta: linear-gradient(135deg, var(--viola-gold), var(--viola-lime));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(126, 34, 206, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255, 203, 107, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(48, 177, 85, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand { font-family: "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .top-bar { height: 4px; width: 100%; background: var(--gradient-viola); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(17, 14, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 10px; }
+    .brand-swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--gradient-cta); }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 500; color: var(--muted);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--viola-cream); background: var(--surface); border: 1px solid var(--border);
+    }
+
+    .page-wrap { max-width: 480px; margin: 44px auto 72px; padding: 0 20px; }
+    .auth-card {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--viola-lime);
+      background: rgba(194, 221, 108, 0.12); border: 1px solid rgba(194, 221, 108, 0.28);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .auth-card h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--text-soft); margin-bottom: 6px; }
+    .input-box {
+      width: 100%; background: var(--surface); color: var(--viola-cream);
+      border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px;
+      font-family: "Inter", sans-serif; font-size: 0.94rem; outline: none;
+    }
+    .input-box:focus { border-color: var(--viola-gold); }
+
+    .row-between {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 18px; font-size: 0.86rem; color: var(--muted);
+    }
+    .row-between a { color: var(--viola-gold); font-weight: 600; }
+
+    .submit-btn {
+      width: 100%; padding: 12px 16px; border-radius: 12px; border: none;
+      background: var(--gradient-cta); color: var(--accent-ink);
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 14px; padding: 11px 14px; border-radius: 11px; font-size: 0.88rem; display: none;
+    }
+    .status-msg.error {
+      display: block; background: rgba(255, 123, 123, 0.14); border: 1px solid rgba(255, 123, 123, 0.4); color: var(--error);
+    }
+    .status-msg.success {
+      display: block; background: rgba(48, 177, 85, 0.16); border: 1px solid rgba(121, 206, 103, 0.45); color: var(--viola-green);
+    }
+
+    .bottom-link { margin-top: 18px; text-align: center; font-size: 0.9rem; color: var(--muted); }
+    .bottom-link a { color: var(--viola-gold); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-swatch"></span><span>Pixel by Bereket</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="admin-dashboard.html">Admin</a>
+        <a href="login.html" class="active">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="auth-card">
+      <span class="eyebrow">Authentication</span>
+      <h1>Sign In</h1>
+      <p class="subtitle">Log in to access your dashboard and manage portfolio items.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" class="input-box" type="email" placeholder="name@example.com" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" class="input-box" type="password" placeholder="Enter your password" required />
+        </div>
+        <div class="row-between">
+          <a href="reset-password.html">Forgot password?</a>
+          <a href="verify-email.html">Verify email</a>
+        </div>
+        <button class="submit-btn" type="submit">Sign In</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+
+      <div class="bottom-link">
+        New here? <a href="signup.html">Create an account</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:5000/api";
+    const form = document.getElementById("loginForm");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Please enter both email and password.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          statusMsg.className = "status-msg error";
+          statusMsg.textContent = data.message || "Invalid credentials.";
+          return;
+        }
+        statusMsg.className = "status-msg success";
+        statusMsg.textContent = "Login successful! Redirecting to dashboard...";
+        setTimeout(() => {
+          window.location.href = "admin-dashboard.html";
+        }, 700);
+      } catch (_) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Cannot connect to http://localhost:5000. Make sure backend is running.";
+      }
+    });
+  </script>
+</body>
+</html>

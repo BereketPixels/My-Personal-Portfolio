@@ -1,0 +1,6 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+frontend/assets/images/uploads/*
+!frontend/assets/images/uploads/.gitkeep

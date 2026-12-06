@@ -1,0 +1,746 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Pixel by Bereket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --viola-cream: #FFE3B3;
+      --viola-lime: #C2DD6C;
+      --viola-green: #79CE67;
+      --viola-emerald: #30B155;
+      --viola-violet: #7e22ce;
+      --viola-orchid: #c056c9;
+      --viola-gold: #ffcb6b;
+
+      --bg: #110e18;
+      --bg-elevated: #191524;
+      --surface: #1e192c;
+      --surface-hover: #262038;
+      --border: rgba(255, 227, 179, 0.14);
+      --text: var(--viola-cream);
+      --text-soft: #e6d8c3;
+      --muted: #b3a7be;
+      --accent-ink: #161021;
+      --danger: #ff7b7b;
+      --gradient-viola: linear-gradient(90deg, var(--viola-violet), var(--viola-orchid), var(--viola-gold), var(--viola-cream));
+      --gradient-cta: linear-gradient(135deg, var(--viola-gold), var(--viola-lime));
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(126, 34, 206, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255, 203, 107, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(48, 177, 85, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand { font-family: "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .top-bar { height: 4px; width: 100%; background: var(--gradient-viola); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(17, 14, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1220px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 10px; }
+    .brand-swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--gradient-cta); }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 500; color: var(--muted);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--viola-cream); background: var(--surface); border: 1px solid var(--border);
+    }
+
+    .container { max-width: 1220px; margin: 0 auto; padding: 34px 20px 76px; }
+
+    .hero-strip {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; color: var(--viola-lime);
+      background: rgba(194, 221, 108, 0.12); border: 1px solid rgba(194, 221, 108, 0.28);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    .hero-strip h1 { font-size: clamp(1.8rem, 3.2vw, 2.45rem); font-weight: 800; }
+    .hero-strip p { color: var(--muted); max-width: 640px; margin-top: 4px; }
+
+    .btn {
+      font-family: "Inter", sans-serif; font-size: 0.88rem; font-weight: 600;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--viola-cream); cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--viola-gold); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    .btn-primary { background: var(--gradient-cta); color: var(--accent-ink); border: none; font-weight: 700; }
+    .btn-emerald { border-color: rgba(48, 177, 85, 0.45); color: var(--viola-green); }
+    .btn-danger { border-color: rgba(255, 123, 123, 0.38); color: var(--danger); }
+
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: inline-flex; }
+    .admin-only-block { display: none; }
+    body.is-admin .admin-only-block.open { display: block; }
+
+    .builder-panel {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 203, 107, 0.32);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .builder-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 14px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-soft); margin-bottom: 5px;
+    }
+
+    .input-box, .select-box, .textarea-box {
+      width: 100%; background: var(--surface); color: var(--viola-cream);
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px;
+      font-family: "Inter", sans-serif; font-size: 0.9rem; outline: none;
+    }
+    .input-box:focus, .select-box:focus, .textarea-box:focus { border-color: var(--viola-gold); }
+    .textarea-box { min-height: 84px; resize: vertical; }
+
+    .preview-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .preview-box.visible { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .preview-box img {
+      width: 130px; height: 84px; object-fit: cover;
+      border-radius: 8px; border: 1px solid rgba(255, 227, 179, 0.2);
+    }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 13px 16px; margin-bottom: 22px;
+    }
+
+    .group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .meta-text { font-size: 0.86rem; color: var(--text-soft); padding: 0 4px; }
+
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 20px;
+    }
+
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(255, 203, 107, 0.45); }
+
+    .project-thumb {
+      height: 175px;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.28), rgba(255, 227, 179, 0.14));
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--viola-cream);
+      border-bottom: 1px solid var(--border);
+    }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .project-body { padding: 18px 20px; flex: 1; }
+
+    .pills { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
+    .pill-cat {
+      font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      color: var(--viola-cream); background: rgba(126, 34, 206, 0.26); border: 1px solid rgba(192, 86, 201, 0.35);
+    }
+
+    .pill-state {
+      font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      color: var(--viola-emerald); background: rgba(48, 177, 85, 0.15); border: 1px solid rgba(121, 206, 103, 0.35);
+    }
+    .pill-state.progress { color: var(--viola-gold); background: rgba(255, 203, 107, 0.15); border-color: rgba(255, 203, 107, 0.35); }
+    .pill-state.draft { color: var(--muted); background: rgba(179, 167, 190, 0.14); border: 1px solid rgba(179, 167, 190, 0.3); }
+
+    .project-title { font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; }
+    .project-desc { font-size: 0.9rem; color: var(--muted); }
+
+    .project-footer {
+      padding: 12px 20px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 227, 179, 0.07);
+    }
+
+    .empty-box {
+      grid-column: 1 / -1; text-align: center; padding: 34px 20px;
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-swatch"></span><span>Pixel by Bereket</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="admin-dashboard.html">Admin</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div>
+        <span id="roleBadge" class="eyebrow">Visitor View â€¢ Read &amp; Browse</span>
+        <h1>Projects Workspace</h1>
+        <p id="roleDescription">Browse and filter projects smoothly. Adding descriptions, photos, edits, and deletions is restricted to Admin.</p>
+      </div>
+
+      <div class="group">
+        <button id="toggleBuilderBtn" class="btn btn-primary admin-only" type="button">+ Add Project</button>
+        <button id="resetStateBtn" class="btn btn-emerald" type="button">â†» Reset Filters</button>
+        <button id="adminToggleBtn" class="btn" type="button">ðŸ”’ Admin Mode</button>
+      </div>
+    </section>
+
+    <!-- Admin-only Add / Edit Form with Description & Dynamic Photo -->
+    <section id="builderPanel" class="builder-panel admin-only-block" aria-label="Admin Add or Edit Project">
+      <div class="builder-head">
+        <h2 id="builderTitle" style="font-size: 1.2rem;">Add New Project (Admin)</h2>
+        <button id="closeBuilderBtn" class="btn" type="button">âœ• Close</button>
+      </div>
+
+      <form id="projectForm">
+        <input id="editId" type="hidden" />
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="projTitle">Project Title *</label>
+            <input id="projTitle" class="input-box" type="text" placeholder="e.g. Brand Poster Design" required />
+          </div>
+          <div class="field">
+            <label for="projCategory">Category</label>
+            <select id="projCategory" class="select-box">
+              <option value="Web & Backend">Web &amp; Backend</option>
+              <option value="Graphics Design">Graphics Design</option>
+              <option value="UI / Branding">UI / Branding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="projState">Project State</label>
+            <select id="projState" class="select-box">
+              <option value="Live">Live</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="projFile">Upload Photo from Device</label>
+            <input id="projFile" class="input-box" type="file" accept="image/*" />
+          </div>
+          <div class="field">
+            <label for="projImage">Or Image URL / Path (Optional)</label>
+            <input id="projImage" class="input-box" type="text" placeholder="assets/images/poster.jpg or https://..." />
+          </div>
+        </div>
+
+        <div id="photoPreviewBox" class="preview-box">
+          <img id="photoPreviewImg" alt="Selected photo preview" />
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--viola-gold);">Photo Preview Ready</div>
+            <div style="font-size: 0.78rem; color: var(--muted);">Will be saved with this project when you click Save Project.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="projDesc">Description *</label>
+          <textarea id="projDesc" class="textarea-box" placeholder="Write a clear description of the project, tools used, and highlights..." required></textarea>
+        </div>
+
+        <div class="group">
+          <button id="saveProjectBtn" class="btn btn-primary" type="submit">Save Project</button>
+          <button id="cancelEditBtn" class="btn" type="button">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filter, Search & Pagination Toolbar -->
+    <section class="toolbar" aria-label="Project Controls">
+      <div class="group">
+        <button id="prevBtn" class="btn" type="button">â† Previous</button>
+        <button id="nextBtn" class="btn btn-primary" type="button">Next â†’</button>
+        <span id="pageInfo" class="meta-text">Page 1 of 1</span>
+      </div>
+
+      <div class="group">
+        <input id="searchInput" class="input-box" style="width: 190px;" type="search" placeholder="Search title or desc..." />
+        <select id="categoryFilter" class="select-box" style="width: auto;">
+          <option value="ALL">All Categories</option>
+          <option value="Web & Backend">Web &amp; Backend</option>
+          <option value="Graphics Design">Graphics Design</option>
+          <option value="UI / Branding">UI / Branding</option>
+        </select>
+        <select id="stateFilter" class="select-box" style="width: auto;">
+          <option value="ALL">All States</option>
+          <option value="Live">Live</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Draft">Draft</option>
+        </select>
+        <select id="pageSizeSelect" class="select-box" style="width: auto;">
+          <option value="3" selected>3 / page</option>
+          <option value="6">6 / page</option>
+          <option value="12">All (12)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="projectsGrid" class="projects-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:5000/api";
+    const STORAGE_KEY = "viola_dynamic_projects_v1";
+    const ADMIN_KEY = "viola_admin_unlocked_v1";
+
+    const defaultProjects = [
+      {
+        id: 1,
+        title: "Portfolio Auth & Audit API",
+        category: "Web & Backend",
+        state: "Live",
+        description: "Express + MySQL authentication with HttpOnly cookies, rate limiting, and audit logs.",
+        image_path: ""
+      },
+      {
+        id: 2,
+        title: "Graphics Design Visual Pack",
+        category: "Graphics Design",
+        state: "Live",
+        description: "Posters, banners, and visual assets designed with balanced hierarchy and color tokens.",
+        image_path: "assets/images/graphics-design.jpg"
+      },
+      {
+        id: 3,
+        title: "Viola Design System & UI Kit",
+        category: "UI / Branding",
+        state: "In Progress",
+        description: "Shared buttons, surfaces, and typography rules across all portfolio pages.",
+        image_path: ""
+      }
+    ];
+
+    function loadProjects() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (_) {}
+      return [...defaultProjects];
+    }
+
+    function loadAdminState() {
+      try {
+        return localStorage.getItem(ADMIN_KEY) === "true";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    const appState = {
+      isAdmin: loadAdminState(),
+      projects: loadProjects(),
+      page: 1,
+      pageSize: 3,
+      category: "ALL",
+      stateFilter: "ALL",
+      search: ""
+    };
+
+    function persistProjects() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.projects));
+      } catch (_) {}
+    }
+
+    function persistAdmin(val) {
+      try {
+        localStorage.setItem(ADMIN_KEY, val ? "true" : "false");
+      } catch (_) {}
+    }
+
+    const projectsGrid = document.getElementById("projectsGrid");
+    const builderPanel = document.getElementById("builderPanel");
+    const builderTitle = document.getElementById("builderTitle");
+    const projectForm = document.getElementById("projectForm");
+    const editIdInput = document.getElementById("editId");
+    const titleInput = document.getElementById("projTitle");
+    const catInput = document.getElementById("projCategory");
+    const stateInput = document.getElementById("projState");
+    const fileInput = document.getElementById("projFile");
+    const imgInput = document.getElementById("projImage");
+    const descInput = document.getElementById("projDesc");
+    const photoPreviewBox = document.getElementById("photoPreviewBox");
+    const photoPreviewImg = document.getElementById("photoPreviewImg");
+
+    const roleBadge = document.getElementById("roleBadge");
+    const roleDescription = document.getElementById("roleDescription");
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageInfo = document.getElementById("pageInfo");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const stateFilter = document.getElementById("stateFilter");
+    const pageSizeSelect = document.getElementById("pageSizeSelect");
+
+    let uploadedPhotoDataUrl = "";
+
+    function showPreview(src) {
+      if (src) {
+        photoPreviewImg.src = src;
+        photoPreviewBox.classList.add("visible");
+      } else {
+        photoPreviewImg.src = "";
+        photoPreviewBox.classList.remove("visible");
+      }
+    }
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        uploadedPhotoDataUrl = "";
+        showPreview(imgInput.value.trim());
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedPhotoDataUrl = String(reader.result || "");
+        showPreview(uploadedPhotoDataUrl);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    imgInput.addEventListener("input", () => {
+      if (!uploadedPhotoDataUrl) {
+        showPreview(imgInput.value.trim());
+      }
+    });
+
+    function applyRoleUI() {
+      document.body.classList.toggle("is-admin", appState.isAdmin);
+      if (appState.isAdmin) {
+        roleBadge.textContent = "Admin Mode â€¢ Add, Edit, Delete & State Control";
+        roleDescription.textContent = "Admin mode active: add descriptions and photos, update states, edit, or delete projects.";
+        adminToggleBtn.textContent = "ðŸ”“ Exit Admin";
+      } else {
+        roleBadge.textContent = "Visitor View â€¢ Read & Browse";
+        roleDescription.textContent = "Browse and filter projects smoothly. Project updates are restricted to Admin.";
+        adminToggleBtn.textContent = "ðŸ”’ Admin Mode";
+        closeBuilder();
+      }
+    }
+
+    function openBuilder(project = null) {
+      if (!appState.isAdmin) return;
+      builderPanel.classList.add("open");
+      uploadedPhotoDataUrl = "";
+      fileInput.value = "";
+
+      if (project) {
+        builderTitle.textContent = `Edit Project #${project.id} (Admin)`;
+        editIdInput.value = String(project.id);
+        titleInput.value = project.title || "";
+        catInput.value = project.category || "Web & Backend";
+        stateInput.value = project.state || "Live";
+        descInput.value = project.description || "";
+        const isDataUrl = String(project.image_path || "").startsWith("data:");
+        if (isDataUrl) {
+          uploadedPhotoDataUrl = project.image_path;
+          imgInput.value = "";
+        } else {
+          imgInput.value = project.image_path || "";
+        }
+        showPreview(project.image_path || "");
+      } else {
+        builderTitle.textContent = "Add New Project (Admin)";
+        projectForm.reset();
+        editIdInput.value = "";
+        stateInput.value = "Live";
+        showPreview("");
+      }
+      titleInput.focus();
+    }
+
+    function closeBuilder() {
+      builderPanel.classList.remove("open");
+      projectForm.reset();
+      editIdInput.value = "";
+      uploadedPhotoDataUrl = "";
+      showPreview("");
+    }
+
+    function getFiltered() {
+      const q = appState.search.trim().toLowerCase();
+      return appState.projects.filter((p) => {
+        const matchCat = appState.category === "ALL" || p.category === appState.category;
+        const matchState = appState.stateFilter === "ALL" || (p.state || "Live") === appState.stateFilter;
+        const matchQuery =
+          !q ||
+          String(p.title || "").toLowerCase().includes(q) ||
+          String(p.description || "").toLowerCase().includes(q) ||
+          String(p.category || "").toLowerCase().includes(q);
+        return matchCat && matchState && matchQuery;
+      });
+    }
+
+    function stateBadgeClass(st) {
+      if (st === "In Progress") return "pill-state progress";
+      if (st === "Draft") return "pill-state draft";
+      return "pill-state";
+    }
+
+    function render() {
+      applyRoleUI();
+
+      const filtered = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / appState.pageSize));
+      if (appState.page > totalPages) appState.page = totalPages;
+
+      const start = (appState.page - 1) * appState.pageSize;
+      const items = filtered.slice(start, start + appState.pageSize);
+
+      pageInfo.textContent = `Page ${appState.page} of ${totalPages} â€¢ ${filtered.length} shown (${appState.projects.length} total)`;
+      prevBtn.disabled = appState.page <= 1;
+      nextBtn.disabled = appState.page >= totalPages;
+
+      if (items.length === 0) {
+        projectsGrid.innerHTML = `<div class="empty-box">No projects match current filters. Click <strong>â†» Reset Filters</strong> to see all items.</div>`;
+        return;
+      }
+
+      projectsGrid.innerHTML = items
+        .map((p) => {
+          const st = p.state || "Live";
+          const imgSrc = p.image_path || "";
+          return `
+            <article class="project-card">
+              <div class="project-thumb">
+                ${
+                  imgSrc
+                    ? `<img src="${imgSrc}" alt="${p.title}" onerror="this.remove(); this.parentElement.textContent='${(p.category || "PROJECT").replace(/'/g, "")}';" />`
+                    : `<span>${p.category || "PROJECT"}</span>`
+                }
+              </div>
+              <div class="project-body">
+                <div class="pills">
+                  <span class="pill-cat">${p.category || "General"}</span>
+                  <span class="${stateBadgeClass(st)}">${st}</span>
+                </div>
+                <h2 class="project-title">${p.title}</h2>
+                <p class="project-desc">${p.description || ""}</p>
+              </div>
+              <div class="project-footer">
+                <span class="meta-text">ID #${p.id}</span>
+                <div class="group admin-only">
+                  <select class="select-box" style="width: auto; padding: 6px 10px; font-size: 0.82rem;" onchange="window.changeProjectState(${p.id}, this.value)" aria-label="Change state">
+                    <option value="Live" ${st === "Live" ? "selected" : ""}>Live</option>
+                    <option value="In Progress" ${st === "In Progress" ? "selected" : ""}>In Progress</option>
+                    <option value="Draft" ${st === "Draft" ? "selected" : ""}>Draft</option>
+                  </select>
+                  <button class="btn" style="padding: 6px 10px; font-size: 0.82rem;" type="button" onclick="window.editProjectById(${p.id})">Edit</button>
+                  <button class="btn btn-danger" style="padding: 6px 10px; font-size: 0.82rem;" type="button" onclick="window.deleteProjectById(${p.id})">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    adminToggleBtn.addEventListener("click", () => {
+      if (!appState.isAdmin) {
+        const pin = window.prompt("Enter Admin Passcode (admin or 1234):");
+        if (pin === null) return;
+        if (pin.trim().toLowerCase() === "admin" || pin.trim() === "1234") {
+          appState.isAdmin = true;
+          persistAdmin(true);
+          render();
+        } else {
+          window.alert("Invalid passcode. Only Admin can update projects.");
+        }
+      } else {
+        appState.isAdmin = false;
+        persistAdmin(false);
+        render();
+      }
+    });
+
+    window.changeProjectState = (id, newState) => {
+      if (!appState.isAdmin) return;
+      appState.projects = appState.projects.map((p) => (p.id === id ? { ...p, state: newState } : p));
+      persistProjects();
+      render();
+    };
+
+    window.editProjectById = (id) => {
+      if (!appState.isAdmin) return;
+      const target = appState.projects.find((p) => p.id === id);
+      if (target) openBuilder(target);
+    };
+
+    window.deleteProjectById = (id) => {
+      if (!appState.isAdmin) return;
+      appState.projects = appState.projects.filter((p) => p.id !== id);
+      persistProjects();
+      render();
+    };
+
+    projectForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!appState.isAdmin) return;
+      const title = titleInput.value.trim();
+      const description = descInput.value.trim();
+      if (!title || !description) return;
+
+      const finalImage = uploadedPhotoDataUrl || imgInput.value.trim();
+
+      const record = {
+        id: editIdInput.value ? Number(editIdInput.value) : Date.now(),
+        title,
+        category: catInput.value,
+        state: stateInput.value,
+        description,
+        image_path: finalImage
+      };
+
+      if (editIdInput.value) {
+        appState.projects = appState.projects.map((p) => (p.id === record.id ? record : p));
+      } else {
+        appState.projects = [record, ...appState.projects];
+        appState.page = 1;
+      }
+
+      persistProjects();
+      render();
+      closeBuilder();
+
+      try {
+        await fetch(`${API_BASE}/portfolio/projects`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(record)
+        });
+      } catch (_) {}
+    });
+
+    document.getElementById("toggleBuilderBtn").addEventListener("click", () => {
+      if (!appState.isAdmin) return;
+      if (builderPanel.classList.contains("open")) closeBuilder();
+      else openBuilder(null);
+    });
+    document.getElementById("closeBuilderBtn").addEventListener("click", closeBuilder);
+    document.getElementById("cancelEditBtn").addEventListener("click", () => openBuilder(null));
+
+    document.getElementById("resetStateBtn").addEventListener("click", () => {
+      appState.page = 1;
+      appState.category = "ALL";
+      appState.stateFilter = "ALL";
+      appState.search = "";
+      categoryFilter.value = "ALL";
+      stateFilter.value = "ALL";
+      searchInput.value = "";
+      render();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (appState.page > 1) {
+        appState.page -= 1;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const totalPages = Math.max(1, Math.ceil(getFiltered().length / appState.pageSize));
+      if (appState.page < totalPages) {
+        appState.page += 1;
+        render();
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      appState.search = e.target.value;
+      appState.page = 1;
+      render();
+    });
+
+    categoryFilter.addEventListener("change", (e) => {
+      appState.category = e.target.value;
+      appState.page = 1;
+      render();
+    });
+
+    stateFilter.addEventListener("change", (e) => {
+      appState.stateFilter = e.target.value;
+      appState.page = 1;
+      render();
+    });
+
+    pageSizeSelect.addEventListener("change", (e) => {
+      appState.pageSize = Number(e.target.value) || 3;
+      appState.page = 1;
+      render();
+    });
+
+    render();
+  </script>
+<script src="/js/projects-admin.js"></script>
+</body>
+</html>

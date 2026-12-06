@@ -1,0 +1,415 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | Pixel by Bereket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --viola-cream: #FFE3B3;
+      --viola-lime: #C2DD6C;
+      --viola-green: #79CE67;
+      --viola-emerald: #30B155;
+      --viola-violet: #7e22ce;
+      --viola-orchid: #c056c9;
+      --viola-gold: #ffcb6b;
+
+      --bg: #110e18;
+      --bg-elevated: #191524;
+      --surface: #1e192c;
+      --surface-hover: #262038;
+      --border: rgba(255, 227, 179, 0.14);
+      --text: var(--viola-cream);
+      --text-soft: #e6d8c3;
+      --muted: #b3a7be;
+      --accent-ink: #161021;
+      --error: #ff7b7b;
+      --gradient-viola: linear-gradient(90deg, var(--viola-violet), var(--viola-orchid), var(--viola-gold), var(--viola-cream));
+      --gradient-cta: linear-gradient(135deg, var(--viola-gold), var(--viola-lime));
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(126, 34, 206, 0.24), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(255, 203, 107, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 95%, rgba(48, 177, 85, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .brand { font-family: "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .top-bar { height: 4px; width: 100%; background: var(--gradient-viola); }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(17, 14, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 1.15rem; display: inline-flex; align-items: center; gap: 10px; }
+    .brand-swatch { width: 14px; height: 14px; border-radius: 50%; background: var(--gradient-cta); }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: 10px; font-size: 0.92rem; font-weight: 500; color: var(--muted);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--viola-cream); background: var(--surface); border: 1px solid var(--border);
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px 72px; }
+
+    .hero {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 22px;
+      padding: clamp(28px, 5vw, 48px); margin-bottom: 40px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 600; color: var(--viola-lime);
+      background: rgba(194, 221, 108, 0.12); border: 1px solid rgba(194, 221, 108, 0.28);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+
+    .hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); margin-bottom: 22px; }
+
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      font-family: "Inter", sans-serif; font-size: 0.92rem; font-weight: 600;
+      padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--viola-cream); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--viola-gold); }
+    .btn-primary { background: var(--gradient-cta); color: var(--accent-ink); border: none; font-weight: 700; }
+
+    .dual-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 40px;
+    }
+
+    .panel-box {
+      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+    }
+    .panel-box h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 10px; }
+    .panel-box p { color: var(--muted); margin-bottom: 14px; }
+
+    .about-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+    .about-list li {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 14px; font-size: 0.92rem; color: var(--text-soft);
+    }
+
+    .contact-cards { display: grid; gap: 12px; margin-bottom: 18px; }
+    .contact-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .contact-label { font-size: 0.8rem; color: var(--muted); display: block; }
+    .contact-value { font-weight: 700; color: var(--viola-cream); font-size: 0.96rem; }
+
+    .field { margin-bottom: 12px; }
+    .input-box, .textarea-box {
+      width: 100%; background: var(--surface); color: var(--viola-cream);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      font-family: "Inter", sans-serif; font-size: 0.9rem; outline: none;
+    }
+    .input-box:focus, .textarea-box:focus { border-color: var(--viola-gold); }
+    .textarea-box { min-height: 82px; resize: vertical; }
+
+    .status-msg { margin-top: 10px; font-size: 0.86rem; display: none; padding: 9px 12px; border-radius: 10px; }
+    .status-msg.error { display: block; background: rgba(255, 123, 123, 0.14); border: 1px solid rgba(255, 123, 123, 0.4); color: var(--error); }
+    .status-msg.success { display: block; background: rgba(48, 177, 85, 0.16); border: 1px solid rgba(121, 206, 103, 0.45); color: var(--viola-green); }
+
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .section-head h2 { font-size: 1.6rem; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .skill-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 10px; color: var(--viola-emerald);
+      background: rgba(48, 177, 85, 0.15); border: 1px solid rgba(121, 206, 103, 0.35);
+    }
+    .skill-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .progress-track { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: var(--gradient-cta); border-radius: 999px; }
+
+    .palette-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .palette-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .swatch-box {
+      height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; color: #161021;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .dual-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-swatch"></span><span>Pixel by Bereket</span></a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact Us</a>
+        <a href="projects.html">Projects</a>
+        <a href="admin-dashboard.html">Admin</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div>
+        <span class="eyebrow">Portfolio â€¢ Full-Stack &amp; Visual Design</span>
+        <h1>Pixel by Bereket</h1>
+        <p>Full-stack web development with Node.js, Express, and MySQL paired with graphics design and responsive UI systems.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="projects.html">Explore Projects â†’</a>
+          <a class="btn" href="#contact">Contact Us</a>
+        </div>
+      </div>
+
+      <aside class="palette-card">
+        <h3 style="color: var(--viola-gold); margin-bottom: 6px;">Viola Design System</h3>
+        <p style="color: var(--muted); font-size: 0.88rem;">Unified palette across Home, About Us, Contact Us, Projects, and Admin.</p>
+        <div class="palette-strip">
+          <div class="swatch-box" style="background:#FFE3B3;">#FFE3B3</div>
+          <div class="swatch-box" style="background:#C2DD6C;">#C2DD6C</div>
+          <div class="swatch-box" style="background:#79CE67;">#79CE67</div>
+          <div class="swatch-box" style="background:#30B155;">#30B155</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="dual-grid">
+      <article id="about" class="panel-box">
+        <span class="eyebrow">About Us</span>
+        <h2>Who We Are</h2>
+        <p>Pixel by Bereket combines clean full-stack engineering with purposeful graphic design to craft fast, secure, and visually distinctive digital products.</p>
+        <ul class="about-list">
+          <li><strong>Full-Stack Systems:</strong> Node.js, Express, MySQL databases, and secure session authentication.</li>
+          <li><strong>Graphics &amp; Brand Design:</strong> Posters, visual identity kits, and modern web interfaces.</li>
+          <li><strong>Structured Delivery:</strong> Clean, maintainable code with consistent UI tokens across every view.</li>
+        </ul>
+      </article>
+
+      <article id="contact" class="panel-box">
+        <span class="eyebrow">Contact Us</span>
+        <h2>Direct Contact</h2>
+        <p>Reach out directly via Telegram or Phone, or send a quick message below.</p>
+
+        <div class="contact-cards">
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Telegram Username</span>
+              <span id="tgDisplay" class="contact-value">@BereketPixels</span>
+            </div>
+            <a id="tgLink" class="btn btn-primary" href="https://t.me/BereketPixels" target="_blank" rel="noopener">Open Telegram</a>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="contact-label">Phone Number</span>
+              <span id="phoneDisplay" class="contact-value">09 30 97 63 28</span>
+            </div>
+            <a id="phoneLink" class="btn" href="tel:+251930976328">Call Now</a>
+          </div>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <input id="senderName" class="input-box" type="text" placeholder="Your Full Name *" required />
+          </div>
+          <div class="field">
+            <input id="senderPhone" class="input-box" type="tel" placeholder="Your Phone Number (e.g. +251911223344) *" required />
+          </div>
+          <div class="field">
+            <input id="senderTelegram" class="input-box" type="text" placeholder="Your Telegram Username (e.g. @username)" />
+          </div>
+          <div class="field">
+            <textarea id="senderMsg" class="textarea-box" placeholder="Write your message... *" required></textarea>
+          </div>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" type="submit">Send Message</button>
+          <div id="contactStatus" class="status-msg"></div>
+        </form>
+      </article>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Skills</h2>
+          <p>Live skills from backend API with fallback display when offline.</p>
+        </div>
+        <a class="btn" href="projects.html">Go to Projects â†’</a>
+      </div>
+      <div id="skillsGrid" class="skills-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:5000/api";
+    const skillsGrid = document.getElementById("skillsGrid");
+
+    const fallbackSkills = [
+      { name: "Graphics Design", category: "Design", proficiency: 92 },
+      { name: "Node.js & Express", category: "Backend", proficiency: 88 },
+      { name: "MySQL & Security", category: "Database", proficiency: 85 },
+      { name: "Frontend UI", category: "Frontend", proficiency: 90 }
+    ];
+
+    function renderSkills(list) {
+      skillsGrid.innerHTML = list
+        .map((s) => {
+          const pct = Math.min(100, Math.max(10, Number(s.proficiency) || 85));
+          return `
+            <article class="skill-card">
+              <span class="badge">${s.category || "Skill"}</span>
+              <h3>${s.name}</h3>
+              <p style="color: var(--muted); font-size: 0.88rem;">Proficiency: ${pct}%</p>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    async function loadSkills() {
+      try {
+        const res = await fetch(`${API_BASE}/portfolio/skills`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.skills) && data.skills.length > 0) {
+          renderSkills(data.skills);
+        }
+      } catch (_) {}
+    }
+
+    const contactForm = document.getElementById("contactForm");
+    const contactStatus = document.getElementById("contactStatus");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      contactStatus.className = "status-msg";
+
+      const name = document.getElementById("senderName").value.trim();
+      const phone = document.getElementById("senderPhone").value.trim().replace(/[\s\-()]/g, "");
+      const tg = document.getElementById("senderTelegram").value.trim();
+      const msg = document.getElementById("senderMsg").value.trim();
+
+      if (!/^[A-Za-z\u1200-\u137F\s]{2,60}$/.test(name)) {
+        contactStatus.className = "status-msg error";
+        contactStatus.textContent = "Please enter a valid name (2â€“60 letters only).";
+        return;
+      }
+
+      if (!/^(?:\+251|0)[79]\d{8}$/.test(phone) && !/^\+?[1-9]\d{6,14}$/.test(phone)) {
+        contactStatus.className = "status-msg error";
+        contactStatus.textContent = "Please enter a valid phone number (e.g. +251911223344 or 0911223344).";
+        return;
+      }
+
+      if (tg && !/^@[a-zA-Z0-9_]{5,32}$/.test(tg)) {
+        contactStatus.className = "status-msg error";
+        contactStatus.textContent = "Telegram username must start with @ and have 5â€“32 letters/numbers/underscores.";
+        return;
+      }
+
+      if (!msg) {
+        contactStatus.className = "status-msg error";
+        contactStatus.textContent = "Please enter your message.";
+        return;
+      }
+
+      contactStatus.className = "status-msg success";
+      contactStatus.textContent = "Message ready! You can also click Open Telegram (@BereketPixels) or Call Now (09 30 97 63 28) above.";
+      contactForm.reset();
+    });
+
+    renderSkills(fallbackSkills);
+    loadSkills();
+    const HERO_PHOTO_KEY = "viola_hero_photo_v1";
+const heroPhotoInput = document.getElementById("heroPhotoInput");
+const heroPhotoImg = document.getElementById("heroPhotoImg");
+const heroPhotoFallback = document.getElementById("heroPhotoFallback");
+
+const savedHeroPhoto = localStorage.getItem(HERO_PHOTO_KEY);
+if (savedHeroPhoto) {
+  heroPhotoImg.src = savedHeroPhoto;
+  heroPhotoImg.style.display = "block";
+  heroPhotoFallback.style.display = "none";
+}
+
+heroPhotoInput.addEventListener("change", () => {
+  const file = heroPhotoInput.files && heroPhotoInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const dataUrl = String(reader.result || "");
+    heroPhotoImg.src = dataUrl;
+    heroPhotoImg.style.display = "block";
+    heroPhotoFallback.style.display = "none";
+    try { localStorage.setItem(HERO_PHOTO_KEY, dataUrl); } catch (_) {}
+  };
+  reader.readAsDataURL(file);
+});
+  </script>
+<script src="/js/featured-projects.js"></script>
+</body>
+</html><aside class="palette-card">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+    <h3 style="color: var(--viola-gold);">Featured Showcase</h3>
+    <label class="btn" style="padding: 5px 10px; font-size: 0.78rem; cursor: pointer;">
+      ðŸ“· Change Photo
+      <input id="heroPhotoInput" type="file" accept="image/*" hidden />
+    </label>
+  </div>
+
+  <div id="heroPhotoFrame" style="height: 170px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,227,179,0.16); background: rgba(126,34,206,0.22); display:flex; align-items:center; justify-content:center; margin-bottom:12px;">
+    <img id="heroPhotoImg" src="assets/images/profile.jpg" alt="Pixel by Bereket showcase" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.style.display='none'; document.getElementById('heroPhotoFallback').style.display='block';" />
+    <span id="heroPhotoFallback" style="display:none; font-size:0.86rem; color:var(--muted); padding:12px; text-align:center;">Click "Change Photo" or place image in <code>assets/images/profile.jpg</code></span>
+  </div>
+
+  <div class="palette-strip">
+    <div class="swatch-box" style="background:#FFE3B3;">#FFE3B3</div>
+    <div class="swatch-box" style="background:#C2DD6C;">#C2DD6C</div>
+    <div class="swatch-box" style="background:#79CE67;">#79CE67</div>
+    <div class="swatch-box" style="background:#30B155;">#30B155</div>
+  </div>
+</aside>

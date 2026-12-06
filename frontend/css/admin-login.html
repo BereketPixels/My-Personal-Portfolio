@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | Personal Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-page" data-auth-form="admin-login">
+  <main class="auth-card">
+    <span class="auth-badge">Restricted Admin Access</span>
+    <h1>Admin Login</h1>
+    <p class="auth-subtitle">Authorized administrators only. Role and session are verified on the server.</p>
+
+    <form id="admin-login-form" class="auth-form" novalidate>
+      <div class="form-group">
+        <label for="admin-email">Admin Email</label>
+        <input type="email" id="admin-email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" name="password" required />
+      </div>
+      <button type="submit" class="btn primary-btn">Sign In as Admin</button>
+      <p id="auth-status" class="form-status" role="status"></p>
+    </form>
+
+    <div class="auth-links">
+      <p><a href="index.html">← Back to Portfolio</a></p>
+    </div>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>
