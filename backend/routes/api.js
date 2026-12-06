@@ -7,6 +7,8 @@ const router = express.Router();
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
+  port: Number(process.env.DB_PORT) || 3306,
+  ssl: process.env.DB_HOST && process.env.DB_HOST !== 'localhost' ? { rejectUnauthorized: false } : undefined,
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'portfolio_db',
@@ -144,3 +146,4 @@ router.delete('/projects/:id', async (req, res) => {
 });
 
 module.exports = router;
+
